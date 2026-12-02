@@ -1,0 +1,118 @@
+package com.paypalserversdk.models
+
+import com.paypalserversdk.core.json.DelegatingSerializer
+import com.paypalserversdk.core.json.JsonSerializable
+import com.paypalserversdk.core.json.SdkJson
+import com.paypalserversdk.models.enums.SetupFeeFailureAction
+import java.util.Objects
+import kotlinx.serialization.KeepGeneratedSerializer
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+
+/** The payment preferences to override at subscription level. */
+@Serializable(with = PaymentPreferencesOverride.Serializer::class)
+@KeepGeneratedSerializer
+class PaymentPreferencesOverride
+private constructor(
+    /** Indicates whether to automatically bill the outstanding amount in the next billing cycle. */
+    @SerialName("auto_bill_outstanding")
+    @get:JvmName("autoBillOutstanding")
+    val autoBillOutstanding: Boolean? = null,
+    /** The currency and amount for a financial transaction, such as a balance or payment due. */
+    @SerialName("setup_fee") @get:JvmName("setupFee") val setupFee: Money? = null,
+    /** The action to take on the subscription if the initial payment for the setup fails. */
+    @SerialName("setup_fee_failure_action")
+    @get:JvmName("setupFeeFailureAction")
+    val setupFeeFailureAction: SetupFeeFailureAction? = null,
+    /**
+     * The maximum number of payment failures before a subscription is suspended. For example, if
+     * `payment_failure_threshold` is `2`, the subscription automatically updates to the `SUSPEND`
+     * state if two consecutive payments fail.
+     */
+    @SerialName("payment_failure_threshold")
+    @get:JvmName("paymentFailureThreshold")
+    val paymentFailureThreshold: Int? = null,
+) : JsonSerializable {
+
+    interface FinalStage {
+        fun autoBillOutstanding(autoBillOutstanding: Boolean?): FinalStage
+
+        fun setupFee(setupFee: Money?): FinalStage
+
+        fun setupFeeFailureAction(setupFeeFailureAction: SetupFeeFailureAction?): FinalStage
+
+        fun paymentFailureThreshold(paymentFailureThreshold: Int?): FinalStage
+
+        fun build(): PaymentPreferencesOverride
+    }
+
+    private class Builder : FinalStage {
+        private var autoBillOutstanding: Boolean? = null
+        private var setupFee: Money? = null
+        private var setupFeeFailureAction: SetupFeeFailureAction? = null
+        private var paymentFailureThreshold: Int? = null
+
+        constructor()
+
+        constructor(from: PaymentPreferencesOverride) {
+            autoBillOutstanding = from.autoBillOutstanding
+            setupFee = from.setupFee
+            setupFeeFailureAction = from.setupFeeFailureAction
+            paymentFailureThreshold = from.paymentFailureThreshold
+        }
+
+        override fun autoBillOutstanding(autoBillOutstanding: Boolean?): Builder = apply {
+            this.autoBillOutstanding = autoBillOutstanding
+        }
+
+        override fun setupFee(setupFee: Money?): Builder = apply { this.setupFee = setupFee }
+
+        override fun setupFeeFailureAction(setupFeeFailureAction: SetupFeeFailureAction?): Builder =
+            apply {
+                this.setupFeeFailureAction = setupFeeFailureAction
+            }
+
+        override fun paymentFailureThreshold(paymentFailureThreshold: Int?): Builder = apply {
+            this.paymentFailureThreshold = paymentFailureThreshold
+        }
+
+        override fun build(): PaymentPreferencesOverride =
+            PaymentPreferencesOverride(
+                autoBillOutstanding = autoBillOutstanding,
+                setupFee = setupFee,
+                setupFeeFailureAction = setupFeeFailureAction,
+                paymentFailureThreshold = paymentFailureThreshold,
+            )
+    }
+
+    fun toBuilder(): FinalStage = Builder(this)
+
+    override fun equals(other: Any?): Boolean =
+        this === other ||
+            (other is PaymentPreferencesOverride &&
+                autoBillOutstanding == other.autoBillOutstanding &&
+                setupFee == other.setupFee &&
+                setupFeeFailureAction == other.setupFeeFailureAction &&
+                paymentFailureThreshold == other.paymentFailureThreshold)
+
+    override fun hashCode(): Int =
+        Objects.hash(autoBillOutstanding, setupFee, setupFeeFailureAction, paymentFailureThreshold)
+
+    override fun toString(): String =
+        "PaymentPreferencesOverride{autoBillOutstanding=$autoBillOutstanding, setupFee=$setupFee, setupFeeFailureAction=$setupFeeFailureAction, paymentFailureThreshold=$paymentFailureThreshold}"
+
+    @JvmSynthetic
+    override fun toJsonElement(): JsonElement =
+        SdkJson.instance.encodeToJsonElement(Serializer, this)
+
+    internal object Serializer :
+        DelegatingSerializer<PaymentPreferencesOverride>(
+            generatedSerializer(),
+            { generated -> generated.toBuilder().build() },
+        )
+
+    companion object {
+        @JvmStatic fun builder(): FinalStage = Builder()
+    }
+}

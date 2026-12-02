@@ -1,0 +1,45 @@
+# PayPal Server SDK SDK Plugin
+
+A plugin whose skills teach a coding agent to install and use the APIMatic-generated **PayPal Server SDK SDK**, in Java. Every SDK fact the skills state is grounded in the SDK's own source and generated documentation, not in what a model remembers about this API.
+
+## What's inside
+
+One skill set per language. The entry point is that language's getting-started skill, which carries what is specific to this SDK; the rest are API-agnostic and describe how to use any SDK the same generator produces.
+
+| Language | Skill prefix | Skills |
+| --- | --- | --- |
+| Java | `java-` | `java-authentication`, `java-calling-endpoints`, `java-client-initialization`, `java-configuration-resilience`, `java-error-handling`, `java-event-streams`, `java-file-handling`, `java-getting-started`, `java-integrate-pay-pal-server-sdk`, `java-models`, `java-testing`, `java-upgrade-pay-pal-server-sdk` |
+
+## Agents
+
+| Agent | What it does |
+| --- | --- |
+| `pay-pal-server-sdk-planner` | Writes `pay-pal-server-sdk-plan.md`, the plan and its contract sheet, before any project code is written, and revises it in place. `java-integrate-pay-pal-server-sdk` starts it once the SDK is installed or its source reached, on the main agent's own model. |
+
+How each host gets it:
+
+- **Claude Code** loads it from `scoped/agents/` with the plugin and lists it as `paypal-java-sdk:pay-pal-server-sdk-planner`. Its file sets `model: inherit`, so it runs on the main agent's model.
+- **Where no subagent tool lists it** (a host that doesn't load a plugin's agents, or subagents turned off), the main agent says so in one line and writes the plan itself before any code.
+
+## Install
+
+This plugin was **generated for you, not published to a shared plugin marketplace** — so you install it from a local path rather than by name. Point your coding agent at the directory holding this plugin, then install it:
+
+```
+/plugin marketplace add <path to the directory containing this plugin>
+/plugin install paypal-java-sdk
+```
+
+In Codex the same two steps are CLI commands:
+
+```
+codex plugin marketplace add <path to the directory containing this plugin>
+codex plugin add paypal-java-sdk@<marketplace>
+```
+
+`<marketplace>` is the name the directory you just added registers under — `codex plugin marketplace list` prints it.
+
+Once your team publishes it to a plugin marketplace, add that marketplace in place of the local path and install `paypal-java-sdk` from it by name.
+
+Then ask a usage question (e.g. *"how do I authenticate this SDK with an API key?"*) to trigger the relevant skill.
+

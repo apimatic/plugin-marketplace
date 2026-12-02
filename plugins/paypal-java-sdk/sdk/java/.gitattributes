@@ -1,0 +1,9 @@
+* text=auto
+
+# The wrapper scripts keep LF on every platform: cmd runs gradlew.bat with LF too
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=lf
+
+# Binaries
+*.jar binary
