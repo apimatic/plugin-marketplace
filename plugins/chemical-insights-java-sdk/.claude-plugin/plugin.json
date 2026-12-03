@@ -1,0 +1,17 @@
+{
+  "name": "chemical-insights-java-sdk",
+  "displayName": "Chemical Insights Java SDK",
+  "version": "0.1.0",
+  "description": "Integrate and consume the APIMatic-generated Chemical Insights APIs - CI-API SDK — bundled skills for Java.",
+  "author": {
+    "name": "APIMatic",
+    "email": "support@apimatic.io"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/java"
+  ],
+  "agents": [
+    "./scoped/agents/chemical-insights-apis-ci-api-planner.md"
+  ]
+}
